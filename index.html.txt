@@ -1,0 +1,181 @@
+<Sensei.com>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensei Channel</title>
+<style>
+/* --- General Styles --- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- Login Screen --- */
+#login {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 80%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0a84ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* --- Header after login --- */
+#header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  background: #111;
+}
+
+#header button, #header .search-btn {
+  margin-left: 10px;
+}
+
+/* --- Sensei Search Icon --- */
+.search-btn {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+}
+
+.search-btn::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  background: white;
+  transform: rotate(45deg);
+  top: 18px;
+  left: 18px;
+  transform-origin: center;
+}
+
+/* --- Video Grid --- */
+#videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* --- Color Picker --- */
+#colorPicker {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="login" class="container">
+  <h2>Sensei Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- Main Page -->
+<div id="main" style="display:none;">
+  <!-- Header -->
+  <div id="header">
+    <div class="search-btn" onclick="toggleSearch()"></div>
+    <button onclick="toggleColorPicker()">⚙️</button>
+  </div>
+
+  <!-- Search Input -->
+  <div id="searchContainer" style="display:none; text-align:center; margin: 10px;">
+    <input type="text" id="searchInput" placeholder="Search videos..." onkeyup="filterVideos()">
+  </div>
+
+  <!-- Color Picker -->
+  <input type="color" id="colorPicker" onchange="changeBackground(this.value)">
+
+  <!-- Video Grid -->
+  <div id="videos" class="container">
+    <!-- Example Videos (replace with your YouTube video IDs) -->
+    <iframe width="100%" height="150" src="https://youtu.be/5mWnaC4JMOc?si=BvERJrmNW0DP2gym" frameborder="0" allowfullscreen></iframe>
+    <iframe width="100%" height="150" src="https://youtu.be/3qPpl8i9zSc?si=wI7Zb_DyHkR0Lwiv" frameborder="0" allowfullscreen></iframe>
+    <iframe width="100%" height="150" src="https://youtube.com/playlist?list=PL0PibRt_3Czqq-RdwO9KedeluPdmIRnT6&si=-kLlXWQjzAdhkCXV" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+// --- Login Function ---
+function login() {
+  var user = document.getElementById("username").value;
+  var pass = document.getElementById("password").value;
+
+  if(user === "sensei" && pass === "1234") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  } else {
+    alert("Wrong login!");
+  }
+}
+
+// --- Settings: Change Background ---
+function toggleColorPicker() {
+  var picker = document.getElementById("colorPicker");
+  picker.style.display = picker.style.display === "block" ? "none" : "block";
+}
+
+function changeBackground(color) {
+  document.body.style.background = color;
+}
+
+// --- Search Function ---
+function toggleSearch() {
+  var search = document.getElementById("searchContainer");
+  search.style.display = search.style.display === "block" ? "none" : "block";
+}
+
+function filterVideos() {
+  var input = document.getElementById("searchInput").value.toLowerCase();
+  var videos = document.getElementById("videos").getElementsByTagName("iframe");
+
+  for(var i=0; i<videos.length; i++){
+    var src = videos[i].src.toLowerCase();
+    if(src.includes(input)){
+      videos[i].style.display = "block";
+    } else {
+      videos[i].style.display = "none";
+    }
+  }
+}
+</script>
+
+</body>
+</html>
